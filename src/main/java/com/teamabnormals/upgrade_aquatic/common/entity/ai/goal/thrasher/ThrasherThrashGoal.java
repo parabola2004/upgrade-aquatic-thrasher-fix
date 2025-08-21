@@ -5,7 +5,9 @@ import com.teamabnormals.blueprint.core.util.NetworkUtil;
 import com.teamabnormals.upgrade_aquatic.common.entity.monster.Thrasher;
 import com.teamabnormals.upgrade_aquatic.core.registry.UAPlayableEndimations;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
@@ -72,8 +74,15 @@ public class ThrasherThrashGoal extends Goal {
 			this.disablePlayersShield(player);
 		}
 
+		/*
 		if (entity != null) {
 			entity.setShiftKeyDown(false);
+		}
+		*/
+		// Allow easy escaping
+		if (entity instanceof Player player && entity.isShiftKeyDown()) {
+            this.thrashedTicks = 100; // > 55
+			this.thrasher.setHitsTillStun(0);
 		}
 
 		if (this.thrashedTicks % 5 == 0 && this.thrashedTicks > 0) {

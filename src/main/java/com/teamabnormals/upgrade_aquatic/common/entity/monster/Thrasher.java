@@ -420,6 +420,13 @@ public class Thrasher extends Monster implements Endimatable {
 				}
 				this.setStunned(this.getStunTime() - 1);
 			}
+			// TODO: temporary fix for a weird bug:
+			// Serverside ejected, but client side didn't sync with this. I don't know why.
+			if (this.level().isClientSide && this.isStunned()) {
+				if (!this.getPassengers().isEmpty()) {
+					this.ejectPassengers();
+				}
+			}
 		}
 	}
 
